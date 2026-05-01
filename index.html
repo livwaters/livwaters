@@ -3190,13 +3190,13 @@ document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==
 // Activated by ?cleaner=name in URL
 // ═══════════════════════════════════
 function getAppBase(){
-  // Build the correct base URL that works on:
-  // - GitHub Pages: https://user.github.io/repo/
-  // - Local serve:  http://localhost:3000/
-  // - Direct file:  file:///path/to/
+  // Hardcoded production URL — livwaters GitHub Pages
+  if(window.location.hostname==='livwaters.github.io'){
+    return 'https://livwaters.github.io/livwaters';
+  }
+  // Local / other environments
   const origin=window.location.origin;
   let path=window.location.pathname;
-  // Remove the filename (index.html or whatever) to get just the directory
   path=path.replace(/\/[^/]+\.html$/,'/').replace(/\/$/,'')||'/';
   return origin+path;
 }
@@ -3561,6 +3561,7 @@ function cleanerLinks(){
       </div>`;
     }).join('')}
   </div>`;
+}
 
 window.copyLink=function(url,name){
   navigator.clipboard.writeText(url).then(()=>toast(`${name}'s link copied!`,'success')).catch(()=>{
